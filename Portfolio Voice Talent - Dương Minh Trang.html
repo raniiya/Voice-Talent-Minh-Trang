@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dương Minh Trang | Voice Talent &amp; MC</title>
+    <meta name="description" content="Portfolio Voice Talent & MC Dương Minh Trang — Giọng nữ miền Bắc chuẩn (Hà Nội), thanh lịch, đĩnh đạc, truyền cảm.">
+    
+    <!-- Google Fonts: Playfair Display (Serif) & Be Vietnam Pro (Sans-serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0B0D',
+                        charcoal: '#121216',
+                        surface: '#18181D',
+                        surfaceLight: '#222229',
+                        champagne: '#D4AF6A',
+                        champagneLight: '#E8C988',
+                        champagneDark: '#A88642',
+                        cream: '#F5F2EB',
+                        muted: '#A19E95',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Aesthetics, Equalizer & Scroll Reveal -->
+    <style>
+        body {
+            background-color: #0B0B0D;
+            color: #F5F2EB;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle gold ambient glow */
+        .ambient-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 106, 0.12) 0%, rgba(11, 11, 13, 0) 65%);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F5E6C4 0%, #D4AF6A 50%, #A88642 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-subtle {
+            border: 1px solid rgba(212, 175, 106, 0.18);
+        }
+
+        .gold-border-subtle:hover {
+            border-color: rgba(212, 175, 106, 0.45);
+        }
+
+        /* Glassmorphism Header */
+        .glass-nav {
+            background: rgba(11, 11, 13, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 106, 0.12);
+        }
+
+        /* Equalizer Animation */
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background-color: #D4AF6A;
+            height: 6px;
+            transition: height 0.2s ease;
+        }
+
+        .is-playing .eq-bar {
+            animation: eq-bounce 1s ease-in-out infinite;
+        }
+
+        .is-playing .eq-bar:nth-child(1) { animation-delay: 0.0s; animation-duration: 0.85s; }
+        .is-playing .eq-bar:nth-child(2) { animation-delay: 0.2s; animation-duration: 0.65s; }
+        .is-playing .eq-bar:nth-child(3) { animation-delay: 0.4s; animation-duration: 0.95s; }
+        .is-playing .eq-bar:nth-child(4) { animation-delay: 0.1s; animation-duration: 0.75s; }
+        .is-playing .eq-bar:nth-child(5) { animation-delay: 0.3s; animation-duration: 0.8s; }
+
+        @keyframes eq-bounce {
+            0%, 100% { height: 5px; opacity: 0.5; }
+            50% { height: 22px; opacity: 1; }
+        }
+
+        /* Custom Audio Range Slider */
+        .progress-track {
+            position: relative;
+            height: 5px;
+            background: rgba(245, 242, 235, 0.12);
+            border-radius: 9999px;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #A88642, #E8C988);
+            border-radius: 9999px;
+            transition: width 0.1s linear;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle grain texture */
+        .grain-overlay {
+            background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-champagne selection:text-obsidian">
+
+    <!-- Background Ambient Glow -->
+    <div class="fixed inset-0 pointer-events-none ambient-glow z-0"></div>
+    <div class="fixed inset-0 pointer-events-none grain-overlay opacity-40 z-0"></div>
+
+    <!-- 1. HEADER & NAVIGATION -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-full border border-champagne/40 flex items-center justify-center bg-surface group-hover:border-champagne transition-colors">
+                    <span class="font-serif text-champagne text-sm font-semibold tracking-wider">MT</span>
+                </div>
+                <span class="font-serif text-cream text-base sm:text-lg tracking-[0.14em] uppercase font-medium">
+                    Dương Minh Trang
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-light tracking-wide text-muted">
+                <a href="#about" class="hover:text-champagne transition-colors">Giới thiệu</a>
+                <a href="#demos" class="hover:text-champagne transition-colors">Voice Demo</a>
+                <a href="#studio" class="hover:text-champagne transition-colors">Home Studio</a>
+                <a href="#experience" class="hover:text-champagne transition-colors">Đào tạo &amp; Dự án</a>
+                <a href="#booking" class="px-5 py-2 rounded-full border border-champagne/50 text-champagne hover:bg-champagne hover:text-obsidian transition-all duration-300 font-medium">
+                    Liên hệ
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2 rounded-lg text-cream hover:text-champagne focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-lg border-b border-champagne/15 px-6 py-5 space-y-4">
+            <a href="#about" class="mobile-link block text-cream/90 hover:text-champagne py-1 text-base">Giới thiệu</a>
+            <a href="#demos" class="mobile-link block text-cream/90 hover:text-champagne py-1 text-base">Voice Demo</a>
+            <a href="#studio" class="mobile-link block text-cream/90 hover:text-champagne py-1 text-base">Home Studio</a>
+            <a href="#experience" class="mobile-link block text-cream/90 hover:text-champagne py-1 text-base">Đào tạo &amp; Dự án</a>
+            <a href="#booking" class="mobile-link block w-full text-center mt-2 px-5 py-3 rounded-full bg-champagne text-obsidian font-medium">Liên hệ Booking</a>
+        </div>
+    </header>
+
+    <main id="top" class="relative z-10">
+
+        <!-- 2. HERO SECTION -->
+        <section id="about" class="min-h-screen flex items-center pt-28 pb-20 px-5 sm:px-8">
+            <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Left Column: Typography & CTA -->
+                <div class="lg:col-span-7 space-y-7 text-center lg:text-left reveal visible">
+                    <!-- Role Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface gold-border-subtle text-champagne text-xs sm:text-sm tracking-[0.12em] uppercase">
+                        <span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span>
+                        <span>Voice Talent &amp; MC (Truyền hình / Sự kiện)</span>
+                    </div>
+
+                    <!-- Main Title -->
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.15] font-semibold tracking-tight">
+                        <span class="text-cream">Giọng nói mang dấu ấn</span><br>
+                        <span class="gold-gradient-text italic">thanh lịch &amp; truyền cảm</span>
+                    </h1>
+
+                    <!-- Description -->
+                    <p class="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
+                        <strong class="text-cream font-medium">Dương Minh Trang</strong> — Giọng nữ miền Bắc chuẩn (Hà Nội), phong cách thanh lịch, đĩnh đạc và truyền cảm; biến hóa linh hoạt giữa tone <span class="text-cream/90">nhẹ nhàng dịu dàng</span> và <span class="text-cream/90">trầm ấm</span>. Hỗ trợ thu âm và dẫn kịch bản song ngữ <span class="text-champagneLight">Tiếng Anh</span> &amp; <span class="text-champagneLight">Tiếng Ả Rập</span>.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#demos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-champagne text-obsidian font-semibold text-sm sm:text-base hover:bg-champagneLight transition-all duration-300 shadow-[0_0_24px_rgba(212,175,106,0.28)]">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            Nghe Voice Demo
+                        </a>
+                        <a href="#booking" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border border-champagne/40 text-cream hover:border-champagne hover:text-champagne transition-all duration-300 font-medium text-sm sm:text-base">
+                            Liên hệ Booking
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl text-champagne">Hà Nội</p>
+                            <p class="text-xs text-muted mt-0.5">Giọng Bắc chuẩn</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl text-champagne">3 Ngôn ngữ</p>
+                            <p class="text-xs text-muted mt-0.5">Việt · Anh · Ả Rập</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl text-champagne">24H</p>
+                            <p class="text-xs text-muted mt-0.5">Bàn giao file sạch</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editorial Acoustic Visual Card -->
+                <div class="lg:col-span-5 flex justify-center reveal visible">
+                    <div class="relative w-full max-w-sm">
+                        <!-- Decorative corner frame -->
+                        <div class="absolute -inset-3 rounded-[2rem] border border-champagne/20 pointer-events-none"></div>
+                        
+                        <div class="relative rounded-3xl bg-gradient-to-b from-surface to-charcoal gold-border-subtle p-7 sm:p-8 shadow-2xl overflow-hidden">
+                            <!-- Top wave emblem -->
+                            <div class="flex items-center justify-between mb-8">
+                                <span class="text-xs uppercase tracking-[0.2em] text-champagne/90">Vocal Profile</span>
+                                <div class="flex items-center gap-1">
+                                    <span class="w-1 h-3 rounded-full bg-champagne/40"></span>
+                                    <span class="w-1 h-5 rounded-full bg-champagne"></span>
+                                    <span class="w-1 h-7 rounded-full bg-champagneLight"></span>
+                                    <span class="w-1 h-4 rounded-full bg-champagne"></span>
+                                    <span class="w-1 h-2 rounded-full bg-champagne/40"></span>
+                                </div>
+                            </div>
+
+                            <!-- Stylized Microphone Emblem -->
+                            <div class="w-28 h-28 mx-auto rounded-full bg-obsidian border border-champagne/30 flex items-center justify-center mb-7 shadow-inner">
+                                <svg class="w-12 h-12 text-champagne" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"></path>
+                                </svg>
+                            </div>
+
+                            <div class="text-center space-y-2 mb-7">
+                                <h2 class="font-serif text-2xl text-cream">Dương Minh Trang</h2>
+                                <p class="text-xs tracking-widest uppercase text-muted">MC · Voice Talent · VJ</p>
+                            </div>
+
+                            <!-- Tone Tags -->
+                            <div class="flex flex-wrap justify-center gap-2 text-xs">
+                                <span class="px-3 py-1 rounded-full bg-obsidian/80 text-cream/85 border border-white/10">Thanh lịch</span>
+                                <span class="px-3 py-1 rounded-full bg-obsidian/80 text-cream/85 border border-white/10">Đĩnh đạc</span>
+                                <span class="px-3 py-1 rounded-full bg-obsidian/80 text-cream/85 border border-white/10">Trầm ấm</span>
+                                <span class="px-3 py-1 rounded-full bg-obsidian/80 text-cream/85 border border-white/10">Nhẹ nhàng</span>
+                                <span class="px-3 py-1 rounded-full bg-obsidian/80 text-cream/85 border border-white/10">Tự nhiên</span>
+                            </div>
+
+                            <!-- Mini status bar -->
+                            <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-muted">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    Sẵn sàng nhận dự án
+                                </span>
+                                <span class="text-champagne">Online / Studio</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. KHO VOICE DEMO (INTERACTIVE AUDIO PLAYER) -->
+        <section id="demos" class="py-24 px-5 sm:px-8 border-t border-white/5 bg-charcoal/50">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-xs uppercase tracking-[0.22em] text-champagne font-medium">Kho Âm Thanh</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-cream mt-3 mb-4">Voice Demo</h2>
+                    <p class="text-muted text-sm sm:text-base font-light">
+                        Lắng nghe các bản thu mẫu được phân loại theo tone giọng và mục đích sử dụng. Nhấn nút <strong class="text-cream font-medium">Play</strong> để trải nghiệm chất giọng trực tiếp.
+                    </p>
+                </div>
+
+                <!-- Demo Grid (4 Cards) -->
+                <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+
+                    <!-- Demo 1: TVC / Quảng cáo & Branding -->
+                    <article class="demo-card rounded-2xl bg-surface gold-border-subtle p-6 sm:p-7 transition-all duration-300 reveal" data-audio="" data-duration="75" data-freq="440">
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div>
+                                <span class="inline-block text-[11px] uppercase tracking-[0.16em] text-champagne mb-1.5">01 · TVC &amp; Branding</span>
+                                <h3 class="font-serif text-xl sm:text-2xl text-cream">Quảng cáo &amp; Thương hiệu</h3>
+                                <p class="text-muted text-xs sm:text-sm mt-1">Tone: Tươi sáng, sang trọng, đáng tin cậy</p>
+                            </div>
+                            <!-- Animated Equalizer -->
+                            <div class="eq-container flex items-end gap-1 h-6 pt-1 shrink-0" aria-hidden="true">
+                                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-cream/75 font-light italic mb-6 border-l-2 border-champagne/40 pl-3.5">
+                            "Nâng tầm phong cách sống hiện đại cùng trải nghiệm tinh tế trong từng khoảnh khắc..."
+                        </p>
+
+                        <!-- Player Controls -->
+                        <div class="flex items-center gap-4">
+                            <button type="button" class="play-btn w-12 h-12 rounded-full bg-champagne text-obsidian flex items-center justify-center shrink-0 hover:bg-champagneLight transition-colors shadow-lg" aria-label="Phát demo TVC">
+                                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg class="icon-pause w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                <div class="progress-track" role="slider" aria-label="Tiến trình phát">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-muted mt-2 font-mono">
+                                    <span class="time-current">0:00</span>
+                                    <span class="time-total">1:15</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Demo 2: Thuyết minh / Tin tức / Tài liệu -->
+                    <article class="demo-card rounded-2xl bg-surface gold-border-subtle p-6 sm:p-7 transition-all duration-300 reveal" data-audio="" data-duration="90" data-freq="330">
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div>
+                                <span class="inline-block text-[11px] uppercase tracking-[0.16em] text-champagne mb-1.5">02 · Documentary &amp; News</span>
+                                <h3 class="font-serif text-xl sm:text-2xl text-cream">Thuyết minh &amp; Tin tức</h3>
+                                <p class="text-muted text-xs sm:text-sm mt-1">Tone: Trầm ấm, đĩnh đạc, rõ chữ</p>
+                            </div>
+                            <div class="eq-container flex items-end gap-1 h-6 pt-1 shrink-0" aria-hidden="true">
+                                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-cream/75 font-light italic mb-6 border-l-2 border-champagne/40 pl-3.5">
+                            "Giữa nhịp sống hối hả của Thủ đô, những giá trị văn hóa truyền thống vẫn bền bỉ lưu giữ..."
+                        </p>
+
+                        <div class="flex items-center gap-4">
+                            <button type="button" class="play-btn w-12 h-12 rounded-full bg-champagne text-obsidian flex items-center justify-center shrink-0 hover:bg-champagneLight transition-colors shadow-lg" aria-label="Phát demo Thuyết minh">
+                                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg class="icon-pause w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                <div class="progress-track" role="slider" aria-label="Tiến trình phát">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-muted mt-2 font-mono">
+                                    <span class="time-current">0:00</span>
+                                    <span class="time-total">1:30</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Demo 3: Kể chuyện / Podcast / E-learning -->
+                    <article class="demo-card rounded-2xl bg-surface gold-border-subtle p-6 sm:p-7 transition-all duration-300 reveal" data-audio="" data-duration="82" data-freq="392">
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div>
+                                <span class="inline-block text-[11px] uppercase tracking-[0.16em] text-champagne mb-1.5">03 · Podcast &amp; E-Learning</span>
+                                <h3 class="font-serif text-xl sm:text-2xl text-cream">Kể chuyện &amp; Podcast</h3>
+                                <p class="text-muted text-xs sm:text-sm mt-1">Tone: Nhẹ nhàng, dịu dàng, giàu cảm xúc</p>
+                            </div>
+                            <div class="eq-container flex items-end gap-1 h-6 pt-1 shrink-0" aria-hidden="true">
+                                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-cream/75 font-light italic mb-6 border-l-2 border-champagne/40 pl-3.5">
+                            "Có những buổi chiều bình yên, ta học cách chậm lại để lắng nghe chính tâm hồn mình..."
+                        </p>
+
+                        <div class="flex items-center gap-4">
+                            <button type="button" class="play-btn w-12 h-12 rounded-full bg-champagne text-obsidian flex items-center justify-center shrink-0 hover:bg-champagneLight transition-colors shadow-lg" aria-label="Phát demo Podcast">
+                                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg class="icon-pause w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                <div class="progress-track" role="slider" aria-label="Tiến trình phát">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-muted mt-2 font-mono">
+                                    <span class="time-current">0:00</span>
+                                    <span class="time-total">1:22</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Demo 4: Video Review / Commercial VJ -->
+                    <article class="demo-card rounded-2xl bg-surface gold-border-subtle p-6 sm:p-7 transition-all duration-300 reveal" data-audio="" data-duration="68" data-freq="523">
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div>
+                                <span class="inline-block text-[11px] uppercase tracking-[0.16em] text-champagne mb-1.5">04 · Commercial VJ</span>
+                                <h3 class="font-serif text-xl sm:text-2xl text-cream">Video Review &amp; Social</h3>
+                                <p class="text-muted text-xs sm:text-sm mt-1">Tone: Gần gũi, tự nhiên, năng lượng vừa phải</p>
+                            </div>
+                            <div class="eq-container flex items-end gap-1 h-6 pt-1 shrink-0" aria-hidden="true">
+                                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-cream/75 font-light italic mb-6 border-l-2 border-champagne/40 pl-3.5">
+                            "Hôm nay cùng Trang khám phá ngay những món ăn vặt cực cuốn đang làm mưa làm gió nhé!"
+                        </p>
+
+                        <div class="flex items-center gap-4">
+                            <button type="button" class="play-btn w-12 h-12 rounded-full bg-champagne text-obsidian flex items-center justify-center shrink-0 hover:bg-champagneLight transition-colors shadow-lg" aria-label="Phát demo Video Review">
+                                <svg class="icon-play w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg class="icon-pause w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+                            <div class="flex-1 min-w-0">
+                                <div class="progress-track" role="slider" aria-label="Tiến trình phát">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="flex justify-between text-xs text-muted mt-2 font-mono">
+                                    <span class="time-current">0:00</span>
+                                    <span class="time-total">1:08</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Developer/Owner Note for Audio Replacement -->
+                <div class="mt-8 p-4 rounded-xl bg-obsidian/70 border border-dashed border-champagne/25 text-center text-xs sm:text-sm text-muted reveal">
+                    <span class="text-champagne font-medium">Ghi chú dành cho chủ sở hữu:</span> Hiện tại trình phát đang mô phỏng thanh tiến trình &amp; sóng âm. Để phát file thu âm thật, bạn chỉ cần điền đường dẫn file <code class="px-1.5 py-0.5 rounded bg-surface text-champagneLight">.mp3</code> vào thuộc tính <code class="px-1.5 py-0.5 rounded bg-surface text-champagneLight">data-audio="link-file-cua-ban.mp3"</code> trên từng thẻ <code class="text-cream/80">.demo-card</code>.
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HOME STUDIO SETUP -->
+        <section id="studio" class="py-24 px-5 sm:px-8 border-t border-white/5">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-xs uppercase tracking-[0.22em] text-champagne font-medium">Chất lượng phát thanh</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-cream mt-3 mb-4">Home Studio Setup</h2>
+                    <p class="text-muted text-sm sm:text-base font-light">
+                        Hệ thống thu âm cá nhân đạt chuẩn, sẵn sàng đáp ứng các dự án thu âm online nhanh chóng với chất lượng âm thanh sạch, dày và chi tiết.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Equipment 1 -->
+                    <div class="rounded-2xl bg-surface gold-border-subtle p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-obsidian border border-champagne/30 flex items-center justify-center text-champagne mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"></path>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-[0.16em] text-champagne/90">Microphone</span>
+                        <h3 class="font-serif text-2xl text-cream mt-1.5 mb-3">RØDE Condenser</h3>
+                        <p class="text-muted text-sm leading-relaxed font-light">
+                            Micro condenser chuyên dụng giúp bắt trọn sắc thái giọng nói tự nhiên, độ chi tiết cao, âm sắc ấm và trong trẻo.
+                        </p>
+                    </div>
+
+                    <!-- Equipment 2 -->
+                    <div class="rounded-2xl bg-surface gold-border-subtle p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-obsidian border border-champagne/30 flex items-center justify-center text-champagne mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"></path>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-[0.16em] text-champagne/90">Mixer / Interface</span>
+                        <h3 class="font-serif text-2xl text-cream mt-1.5 mb-3">Yamaha AG06 / AG06MK2</h3>
+                        <p class="text-muted text-sm leading-relaxed font-light">
+                            Bàn trộn và giao tiếp âm thanh chuyên nghiệp, đảm bảo tín hiệu sạch, ổn định và dải động cân bằng trong quá trình thu trực tiếp.
+                        </p>
+                    </div>
+
+                    <!-- Equipment 3 -->
+                    <div class="rounded-2xl bg-surface gold-border-subtle p-7 sm:p-8 transition-all duration-300 hover:-translate-y-1 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-obsidian border border-champagne/30 flex items-center justify-center text-champagne mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"></path>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] uppercase tracking-[0.16em] text-champagne/90">Hậu kỳ &amp; Kiểm âm</span>
+                        <h3 class="font-serif text-2xl text-cream mt-1.5 mb-3">Adobe Audition</h3>
+                        <p class="text-muted text-sm leading-relaxed font-light">
+                            Tai nghe kiểm âm &amp; xử lý tiêu âm phòng kết hợp hậu kỳ bằng Adobe Audition — cam kết file sạch, không tạp âm, bàn giao nhanh.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ĐÀO TẠO & DỰ ÁN TIÊU BIỂU -->
+        <section id="experience" class="py-24 px-5 sm:px-8 border-t border-white/5 bg-charcoal/50">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <span class="text-xs uppercase tracking-[0.22em] text-champagne font-medium">Hồ sơ năng lực</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-cream mt-3">Đào tạo &amp; Dự án tiêu biểu</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-2 gap-10 lg:gap-12">
+                    <!-- Column 1: Đào tạo chuyên môn -->
+                    <div class="space-y-6 reveal">
+                        <div class="flex items-center gap-3 pb-3 border-b border-champagne/25">
+                            <svg class="w-5 h-5 text-champagne" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"></path>
+                            </svg>
+                            <h3 class="font-serif text-2xl text-cream">Đào tạo chuyên môn</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-5 rounded-2xl bg-surface gold-border-subtle">
+                                <span class="text-xs text-champagne font-medium tracking-wider uppercase">KNB Enhance</span>
+                                <h4 class="text-cream text-base sm:text-lg font-medium mt-1">MC Nâng cao &amp; Voice Talent (Khóa K48)</h4>
+                                <p class="text-muted text-sm font-light mt-1">Đào tạo chuyên sâu về kỹ thuật lấy hơi, biểu cảm giọng nói, xử lý kịch bản phát thanh &amp; truyền hình.</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-surface gold-border-subtle">
+                                <span class="text-xs text-champagne font-medium tracking-wider uppercase">Iris Coaching</span>
+                                <h4 class="text-cream text-base sm:text-lg font-medium mt-1">Khóa Coaching Voice Talent</h4>
+                                <p class="text-muted text-sm font-light mt-1">Huấn luyện cá nhân hóa về kiểm soát tone &amp; mood, nhả chữ tự nhiên và ứng dụng thực chiến cho TVC, thuyết minh.</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-surface gold-border-subtle">
+                                <span class="text-xs text-champagne font-medium tracking-wider uppercase">KNB Enhance</span>
+                                <h4 class="text-cream text-base sm:text-lg font-medium mt-1">MC Cơ bản (Khóa K230)</h4>
+                                <p class="text-muted text-sm font-light mt-1">Nền tảng phát âm chuẩn giọng Hà Nội, phong thái dẫn dắt và kỹ năng làm chủ sân khấu.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Dự án tiêu biểu -->
+                    <div class="space-y-6 reveal">
+                        <div class="flex items-center gap-3 pb-3 border-b border-champagne/25">
+                            <svg class="w-5 h-5 text-champagne" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"></path>
+                            </svg>
+                            <h3 class="font-serif text-2xl text-cream">Dự án tiêu biểu</h3>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="p-5 rounded-2xl bg-surface gold-border-subtle">
+                                <span class="text-xs text-champagne font-medium tracking-wider uppercase">Bản tin truyền hình</span>
+                                <h4 class="text-cream text-base sm:text-lg font-medium mt-1">"Tiêu điểm Văn hóa"</h4>
+                                <p class="text-muted text-sm font-light mt-1">Vai trò MC / Voice Over — Phong cách đĩnh đạc, chuẩn mực, truyền tải sắc nét thông tin văn hóa - nghệ thuật.</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-surface gold-border-subtle">
+                                <span class="text-xs text-champagne font-medium tracking-wider uppercase">Video thương mại / VJ</span>
+                                <h4 class="text-cream text-base sm:text-lg font-medium mt-1">Chuỗi video "Ăn Vặt DumBum"</h4>
+                                <p class="text-muted text-sm font-light mt-1">Vai trò Commercial VJ &amp; Voice Talent — Tone giọng gần gũi, tự nhiên, năng lượng tươi mới thu hút người xem.</p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-surface gold-border-subtle">
+                                <span class="text-xs text-champagne font-medium tracking-wider uppercase">Sự kiện &amp; Nghệ thuật</span>
+                                <h4 class="text-cream text-base sm:text-lg font-medium mt-1">Chương trình Văn hóa - Nghệ thuật &amp; Doanh nghiệp</h4>
+                                <p class="text-muted text-sm font-light mt-1">Đảm nhiệm dẫn dắt và thu âm lời bình cho các sự kiện, hội nghị và chương trình giao lưu văn hóa tại Hà Nội.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BOOKING & FOOTER SECTION -->
+        <section id="booking" class="py-24 px-5 sm:px-8 border-t border-white/5">
+            <div class="max-w-5xl mx-auto">
+                <div class="rounded-3xl bg-gradient-to-br from-surface to-obsidian gold-border-subtle p-7 sm:p-12 shadow-2xl reveal">
+                    <div class="grid lg:grid-cols-12 gap-10">
+                        
+                        <!-- Left Info -->
+                        <div class="lg:col-span-5 flex flex-col justify-between space-y-8">
+                            <div>
+                                <span class="text-xs uppercase tracking-[0.22em] text-champagne font-medium">Liên hệ hợp tác</span>
+                                <h2 class="font-serif text-3xl sm:text-4xl text-cream mt-3 mb-4">Đặt lịch thu âm &amp; dẫn chương trình</h2>
+                                <p class="text-muted text-sm leading-relaxed font-light">
+                                    Gửi yêu cầu về kịch bản, tone giọng mong muốn hoặc thời gian dự kiến. Minh Trang sẽ phản hồi nhanh chóng kèm bản thu thử (nếu cần).
+                                </p>
+                            </div>
+
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-champagne mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path>
+                                    </svg>
+                                    <div>
+                                        <p class="text-cream font-medium">Khu vực hoạt động</p>
+                                        <p class="text-muted font-light">Hà Nội / Nhận thu âm online toàn quốc</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <svg class="w-5 h-5 text-champagne mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <div>
+                                        <p class="text-cream font-medium">Thời gian phản hồi</p>
+                                        <p class="text-muted font-light">Trong vòng 2–4 giờ làm việc</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Booking Form -->
+                        <div class="lg:col-span-7">
+                            <form id="booking-form" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="client-name" class="block text-xs text-muted uppercase tracking-wider mb-1.5">Tên khách hàng *</label>
+                                        <input type="text" id="client-name" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-cream placeholder:text-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="client-contact" class="block text-xs text-muted uppercase tracking-wider mb-1.5">Email / Zalo *</label>
+                                        <input type="text" id="client-contact" required placeholder="Email hoặc số Zalo" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-cream placeholder:text-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="project-type" class="block text-xs text-muted uppercase tracking-wider mb-1.5">Loại dự án / Tone giọng mong muốn</label>
+                                    <select id="project-type" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-cream text-sm focus:outline-none focus:border-champagne transition-colors">
+                                        <option value="TVC / Quảng cáo & Branding (Tươi sáng, sang trọng)">TVC / Quảng cáo &amp; Branding (Tươi sáng, sang trọng)</option>
+                                        <option value="Thuyết minh / Tin tức / Tài liệu (Trầm ấm, đĩnh đạc)">Thuyết minh / Tin tức / Tài liệu (Trầm ấm, đĩnh đạc)</option>
+                                        <option value="Kể chuyện / Podcast / E-learning (Nhẹ nhàng, cảm xúc)">Kể chuyện / Podcast / E-learning (Nhẹ nhàng, cảm xúc)</option>
+                                        <option value="Video Review / Commercial VJ (Gần gũi, tự nhiên)">Video Review / Commercial VJ (Gần gũi, tự nhiên)</option>
+                                        <option value="MC Sự kiện / Truyền hình / Song ngữ Anh - Ả Rập">MC Sự kiện / Truyền hình / Song ngữ Anh - Ả Rập</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="script-note" class="block text-xs text-muted uppercase tracking-wider mb-1.5">Ghi chú kịch bản</label>
+                                    <textarea id="script-note" rows="4" placeholder="Mô tả ngắn gọn độ dài, deadline hoặc đính kèm link kịch bản..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-cream placeholder:text-muted/50 text-sm focus:outline-none focus:border-champagne transition-colors resize-none"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full py-3.5 rounded-full bg-champagne text-obsidian font-semibold text-sm sm:text-base hover:bg-champagneLight transition-all duration-300 shadow-[0_0_24px_rgba(212,175,106,0.22)]">
+                                    Gửi yêu cầu Booking
+                                </button>
+                            </form>
+
+                            <!-- Success Feedback Banner -->
+                            <div id="booking-success" class="hidden mt-4 p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-sm flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <div>
+                                    <p class="font-medium text-emerald-100">Gửi yêu cầu thành công!</p>
+                                    <p class="text-emerald-200/80 font-light mt-0.5">Cảm ơn bạn đã liên hệ với Dương Minh Trang. Yêu cầu của bạn đã được ghi nhận và sẽ được phản hồi trong thời gian sớm nhất.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-10 px-5 sm:px-8 text-center">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted">
+            <p class="font-serif tracking-[0.15em] uppercase text-cream/90">Dương Minh Trang</p>
+            <p class="font-light">© <span id="year"></span> Dương Minh Trang · Voice Talent &amp; MC Portfolio</p>
+            <p class="text-champagne/80">Hà Nội · Việt Nam</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript: Interactive Audio Player, Web Audio Fallback, Mobile Menu, Scroll Reveal & Form Handling -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // ----------------------------------------------------
+            // 1. Mobile Menu Toggle
+            // ----------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // ----------------------------------------------------
+            // 2. Scroll Reveal Animation
+            // ----------------------------------------------------
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // ----------------------------------------------------
+            // 3. Interactive Voice Demo Audio Player
+            //    Supports real .mp3 files via data-audio="..."
+            //    and smooth simulated playback when data-audio is empty.
+            // ----------------------------------------------------
+            const demoCards = document.querySelectorAll('.demo-card');
+            let activeCard = null;
+            let simInterval = null;
+            let realAudio = new Audio();
+            let audioCtx = null;
+
+            // Helper: Format seconds to m:ss
+            function formatTime(seconds) {
+                const s = Math.max(0, Math.floor(seconds));
+                const mins = Math.floor(s / 60);
+                const secs = s % 60;
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+
+            // Gentle acoustic chime feedback via Web Audio API when starting a demo without mp3
+            function playSoftChime(freq) {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.65);
+                } catch (e) {
+                    // Fail silently if browser blocks audio context
+                }
+            }
+
+            // Reset a card's visual playing state
+            function setCardUI(card, isPlaying) {
+                const playIcon = card.querySelector('.icon-play');
+                const pauseIcon = card.querySelector('.icon-pause');
+                if (isPlaying) {
+                    card.classList.add('is-playing', 'border-champagne/60');
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                } else {
+                    card.classList.remove('is-playing', 'border-champagne/60');
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                }
+            }
+
+            function stopCurrentPlayback() {
+                if (simInterval) {
+                    clearInterval(simInterval);
+                    simInterval = null;
+                }
+                realAudio.pause();
+                if (activeCard) {
+                    setCardUI(activeCard, false);
+                }
+            }
+
+            demoCards.forEach(card => {
+                const playBtn = card.querySelector('.play-btn');
+                const progressTrack = card.querySelector('.progress-track');
+                const progressFill = card.querySelector('.progress-fill');
+                const timeCurrentEl = card.querySelector('.time-current');
+                const timeTotalEl = card.querySelector('.time-total');
+
+                const duration = parseFloat(card.dataset.duration) || 75;
+                const audioSrc = (card.dataset.audio || '').trim();
+                const freq = parseFloat(card.dataset.freq) || 440;
+
+                // Store simulated elapsed time per card
+                card._elapsed = 0;
+                timeTotalEl.textContent = formatTime(duration);
+
+                playBtn.addEventListener('click', () => {
+                    const isSameCard = activeCard === card;
+                    const currentlyPlaying = card.classList.contains('is-playing');
+
+                    // Stop whatever is currently playing
+                    stopCurrentPlayback();
+
+                    if (isSameCard && currentlyPlaying) {
+                        activeCard = null;
+                        return;
+                    }
+
+                    activeCard = card;
+                    setCardUI(card, true);
+
+                    if (audioSrc) {
+                        // Play real .mp3 audio file
+                        if (realAudio.src !== new URL(audioSrc, window.location.href).href) {
+                            realAudio.src = audioSrc;
+                            realAudio.currentTime = card._elapsed;
+                        }
+                        realAudio.play().catch(() => {
+                            setCardUI(card, false);
+                        });
+
+                        realAudio.ontimeupdate = () => {
+                            if (activeCard !== card) return;
+                            const total = realAudio.duration || duration;
+                            card._elapsed = realAudio.currentTime;
+                            timeCurrentEl.textContent = formatTime(card._elapsed);
+                            timeTotalEl.textContent = formatTime(total);
+                            progressFill.style.width = `${Math.min(100, (card._elapsed / total) * 100)}%`;
+                        };
+
+                        realAudio.onended = () => {
+                            if (activeCard !== card) return;
+                            card._elapsed = 0;
+                            progressFill.style.width = '0%';
+                            timeCurrentEl.textContent = '0:00';
+                            setCardUI(card, false);
+                            activeCard = null;
+                        };
+                    } else {
+                        // Simulated smooth audio playback with subtle chime
+                        playSoftChime(freq);
+                        if (card._elapsed >= duration) card._elapsed = 0;
+
+                        simInterval = setInterval(() => {
+                            card._elapsed += 0.25;
+                            if (card._elapsed >= duration) {
+                                card._elapsed = 0;
+                                progressFill.style.width = '0%';
+                                timeCurrentEl.textContent = '0:00';
+                                stopCurrentPlayback();
+                                activeCard = null;
+                                return;
+                            }
+                            const pct = (card._elapsed / duration) * 100;
+                            progressFill.style.width = `${pct}%`;
+                            timeCurrentEl.textContent = formatTime(card._elapsed);
+                        }, 250);
+                    }
+                });
+
+                // Click on progress bar to seek
+                progressTrack.addEventListener('click', (e) => {
+                    const rect = progressTrack.getBoundingClientRect();
+                    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                    const total = (audioSrc && activeCard === card && realAudio.duration) ? realAudio.duration : duration;
+                    card._elapsed = ratio * total;
+                    progressFill.style.width = `${ratio * 100}%`;
+                    timeCurrentEl.textContent = formatTime(card._elapsed);
+
+                    if (audioSrc && activeCard === card) {
+                        realAudio.currentTime = card._elapsed;
+                    }
+                });
+            });
+
+            // ----------------------------------------------------
+            // 4. Booking Form Submission Feedback
+            // ----------------------------------------------------
+            const bookingForm = document.getElementById('booking-form');
+            const bookingSuccess = document.getElementById('booking-success');
+
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                bookingSuccess.classList.remove('hidden');
+                bookingForm.reset();
+                bookingSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+        });
+    </script>
+</body>
+</html>
